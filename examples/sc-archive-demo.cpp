@@ -57,7 +57,7 @@ int main(int argc, char **argv) {
             out.add("notes/already.bin", "\x01\x02\x03", sc::archive::method::store);
             out.close();
             const std::string text(5000, 'x');
-            const sc::compression::gzip gzip;
+            const sc::archive::gzip gzip;
             std::cout << "gzip: " << text.size() << " bytes to " << gzip.compress(text).size() << ", and back to "
                       << gzip.decompress(gzip.compress(text)).size() << "\n\n";
         }

@@ -2,7 +2,7 @@
 
 #include <sc/archive/codec.h>
 
-namespace sc::compression {
+namespace sc::archive {
     // xz (liblzma), as in .xz files. decompress() also reads several streams one after the other.
     class xz : public codec {
     public:

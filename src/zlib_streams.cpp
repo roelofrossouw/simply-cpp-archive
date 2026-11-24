@@ -4,7 +4,7 @@
 
 #include <stdexcept>
 
-namespace sc::compression::zlib {
+namespace sc::archive::zlib {
     int checked_level(const int level) {
         if (level < 0 || level > 9) throw std::invalid_argument("compression level is 0 to 9");
         return level;

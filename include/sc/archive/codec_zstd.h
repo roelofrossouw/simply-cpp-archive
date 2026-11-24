@@ -2,7 +2,7 @@
 
 #include <sc/archive/codec.h>
 
-namespace sc::compression {
+namespace sc::archive {
     // Zstandard (libzstd), as in .zst files. decompress() also reads several frames one after the
     // other.
     class zstd : public codec {

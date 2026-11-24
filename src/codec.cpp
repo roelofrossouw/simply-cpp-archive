@@ -5,7 +5,7 @@
 #include <sc/archive/codec_xz.h>
 #include <sc/archive/codec_zstd.h>
 
-namespace sc::compression {
+namespace sc::archive {
     std::unique_ptr<codec> detect(const std::string_view bytes) {
         if (bytes.starts_with("\x1f\x8b")) return std::make_unique<gzip>();
         if (bytes.size() >= 4 && bytes.starts_with("BZh") && bytes[3] >= '1' && bytes[3] <= '9') return std::make_unique<bzip2>();

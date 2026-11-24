@@ -2,7 +2,7 @@
 
 #include "zlib_streams.h"
 
-namespace sc::compression {
+namespace sc::archive {
     deflate::deflate(const int level) : level_(zlib::checked_level(level)) {}
 
     std::string deflate::compress(const std::string_view data) const { return zlib::squeeze(data, level_, -15); }

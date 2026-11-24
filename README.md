@@ -6,7 +6,7 @@ single streams. They are two separate things, so there are two class families:
 - **Formats** (`sc::archive::format`): the structure inside an archive. ZIP
   (libzip), and with it `.docx`, `.xlsx`, `.pptx`, `.jar`, `.epub`; tar (our
   own code: ustar and pax, reading GNU long names too).
-- **Codecs** (`sc::compression::codec`): the compression of one stream of
+- **Codecs** (`sc::archive::codec`): the compression of one stream of
   bytes. gzip and raw deflate (zlib), bzip2 (libbz2), xz (liblzma) and
   Zstandard (libzstd).
 
@@ -30,15 +30,15 @@ out.add_file("photos/a.jpg", "/data/a.jpg", sc::archive::method::store);
 out.close();                                                  // nothing is written before
 
 auto tgz = sc::archive::create("backup.tar.gz", sc::archive::kind::tar,
-                               std::make_shared<sc::compression::gzip>());
+                               std::make_shared<sc::archive::gzip>());
 tgz.add("notes/", "");                                        // a folder
 tgz.add_file("notes/readme.txt", "/data/readme.txt");
 tgz.close();
 
-const std::string packed = sc::compression::gzip{}.compress(text);  // .gz
-const std::string raw = sc::compression::deflate{9}.compress(data); // RFC 1951, as in ZIP and PDF
-const std::string small = sc::compression::xz{}.compress(text);     // also bzip2{}, zstd{}
-if (const auto codec = sc::compression::detect(bytes)) text = codec->decompress(bytes);
+const std::string packed = sc::archive::gzip{}.compress(text);  // .gz
+const std::string raw = sc::archive::deflate{9}.compress(data); // RFC 1951, as in ZIP and PDF
+const std::string small = sc::archive::xz{}.compress(text);     // also bzip2{}, zstd{}
+if (const auto codec = sc::archive::detect(bytes)) text = codec->decompress(bytes);
 ```
 
 | Header | Class | |
@@ -47,12 +47,12 @@ if (const auto codec = sc::compression::detect(bytes)) text = codec->decompress(
 | `archive_format.h` | `sc::archive::format::reader`, `writer`; `entry`, `method` | what each format implements |
 | `archive_zip.h` | `sc::archive::format::zip_reader`, `zip_writer` | ZIP (libzip) |
 | `archive_tar.h` | `sc::archive::format::tar_reader`, `tar_writer` | tar (our own) |
-| `codec.h` | `sc::compression::codec`, `detect()` | what each codec implements |
-| `codec_gzip.h` | `sc::compression::gzip` | gzip (zlib) |
-| `codec_deflate.h` | `sc::compression::deflate` | raw deflate (zlib) |
-| `codec_bzip2.h` | `sc::compression::bzip2` | bzip2 (libbz2) |
-| `codec_xz.h` | `sc::compression::xz` | xz (liblzma) |
-| `codec_zstd.h` | `sc::compression::zstd` | Zstandard (libzstd) |
+| `codec.h` | `sc::archive::codec`, `detect()` | what each codec implements |
+| `codec_gzip.h` | `sc::archive::gzip` | gzip (zlib) |
+| `codec_deflate.h` | `sc::archive::deflate` | raw deflate (zlib) |
+| `codec_bzip2.h` | `sc::archive::bzip2` | bzip2 (libbz2) |
+| `codec_xz.h` | `sc::archive::xz` | xz (liblzma) |
+| `codec_zstd.h` | `sc::archive::zstd` | Zstandard (libzstd) |
 
 - A reader opens a file or `from_memory(bytes)`. Entries come in the archive's
   order, with their size, compressed size, method (`store`, `deflate`, `bzip2`,
@@ -79,13 +79,11 @@ if (const auto codec = sc::compression::detect(bytes)) text = codec->decompress(
   reads `.tar.gz`, `.tar.bz2`, `.tar.xz` and `.tar.zst` alike.
 - Readers and writers aren't thread-safe: one per thread, or a lock around it.
 
-## Two namespaces, on purpose
+## One namespace
 
-Archives are `sc::archive` and codecs are `sc::compression`: a codec compresses one stream and knows
-nothing of archives (sc-pdflite-style users want `deflate` alone), so it keeps a namespace of its own
-inside this module. Moving it under `sc::archive` would rename every exported codec symbol, a break
-that isn't worth a major on its own; if sc-archive ever has a major for another reason, folding it in
-as `sc::archive::compression` is the option.
+Archives and codecs are both in `sc::archive` (since 4.0.0; the codecs were `sc::compression`
+before): a codec (`sc::archive::gzip`, `deflate`, `bzip2`, `xz`, `zstd`, `detect()`) compresses one
+stream and knows nothing of archives, so sc-pdflite-style users can take `deflate` alone.
 
 ## Libraries and licences
 
@@ -119,7 +117,7 @@ if (file.empty()) {
     out.add("notes/already.bin", "\x01\x02\x03", sc::archive::method::store);
     out.close();
     const std::string text(5000, 'x');
-    const sc::compression::gzip gzip;
+    const sc::archive::gzip gzip;
     std::cout << "gzip: " << text.size() << " bytes to " << gzip.compress(text).size() << ", and back to "
               << gzip.decompress(gzip.compress(text)).size() << "\n\n";
 }

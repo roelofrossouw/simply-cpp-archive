@@ -73,12 +73,12 @@ int main() {
         const auto zip = from_memory(slurp(archive));
         CHECK_EQ(zip.read("word/media/big.txt"), big);
         CHECK_EQ(zip.entries().size(), std::size_t{4});
-        const auto packed = sc::compression::gzip{}.compress(slurp(archive));
+        const auto packed = sc::archive::gzip{}.compress(slurp(archive));
         CHECK_EQ(from_memory(packed).read("hello.txt"), string{"Hello again"});
         { std::ofstream{root / "test.zip.gz", std::ios::binary} << packed; }
         CHECK_EQ(open(root / "test.zip.gz").read("hello.txt"), string{"Hello again"});
         CHECK_THROWS_AS((void) from_memory("not a zip"), std::runtime_error);
-        CHECK_THROWS_AS((void) from_memory(sc::compression::gzip{}.compress("not a zip")), std::runtime_error);
+        CHECK_THROWS_AS((void) from_memory(sc::archive::gzip{}.compress("not a zip")), std::runtime_error);
     }
 
     SECTION("Extracting: all, or by prefix, paths kept");

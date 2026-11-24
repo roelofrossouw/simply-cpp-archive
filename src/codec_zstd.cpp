@@ -5,7 +5,7 @@
 #include <memory>
 #include <stdexcept>
 
-namespace sc::compression {
+namespace sc::archive {
     zstd::zstd(const int level) : level_(level) {
         if (level < 1 || level > 22) throw std::invalid_argument("zstd: the level is 1 to 22");
     }

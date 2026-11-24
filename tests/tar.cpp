@@ -80,7 +80,7 @@ int main() {
         CHECK_THROWS_AS(out.add_file("x", root / "missing"), std::runtime_error);
         out.close();
         CHECK_EQ(fs::file_size(root / "test.tar") % 512, std::uintmax_t{0});
-        CHECK_THROWS_AS(create(root / "x.zip", kind::zip, std::make_shared<sc::compression::gzip>()), std::invalid_argument);
+        CHECK_THROWS_AS(create(root / "x.zip", kind::zip, std::make_shared<sc::archive::gzip>()), std::invalid_argument);
     }
 
     SECTION("Reading back: entries in order, folders, sizes, bytes, long names");
@@ -104,7 +104,7 @@ int main() {
 
     SECTION(".tar.gz: written with the gzip codec, read from a file and from memory");
     {
-        auto out = create(root / "test.tar.gz", kind::tar, std::make_shared<sc::compression::gzip>());
+        auto out = create(root / "test.tar.gz", kind::tar, std::make_shared<sc::archive::gzip>());
         out.add("notes/big.txt", big);
         out.close();
         const auto packed = slurp(root / "test.tar.gz");
@@ -116,9 +116,9 @@ int main() {
 
     SECTION(".tar.bz2, .tar.xz, .tar.zst: the other codecs, found when opening");
     {
-        const std::vector<std::shared_ptr<const sc::compression::codec>> codecs{
-                std::make_shared<sc::compression::bzip2>(), std::make_shared<sc::compression::xz>(),
-                std::make_shared<sc::compression::zstd>()};
+        const std::vector<std::shared_ptr<const sc::archive::codec>> codecs{
+                std::make_shared<sc::archive::bzip2>(), std::make_shared<sc::archive::xz>(),
+                std::make_shared<sc::archive::zstd>()};
         for (const auto &codec: codecs) {
             const auto file = root / ("test.tar." + codec->name());
             auto out = create(file, kind::tar, codec);
@@ -173,7 +173,7 @@ int main() {
         CHECK_THROWS_AS((void) from_memory(tar.substr(0, 5000)), std::runtime_error); // cut short, in big.txt
         tar[1024 + 10] ^= 1;                                                            // the second header
         CHECK_THROWS_AS((void) from_memory(tar), std::runtime_error);
-        CHECK_THROWS_AS((void) from_memory(sc::compression::gzip{}.compress("not tar")), std::runtime_error);
+        CHECK_THROWS_AS((void) from_memory(sc::archive::gzip{}.compress("not tar")), std::runtime_error);
     }
 
     fs::remove_all(root);

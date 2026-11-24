@@ -4,7 +4,7 @@
 #include <string_view>
 
 // zlib's deflate, wrapped or not, for codec_deflate and codec_gzip.
-namespace sc::compression::zlib {
+namespace sc::archive::zlib {
     // window_bits: -15 raw deflate, 15 + 16 gzip (zlib's convention).
     std::string squeeze(std::string_view data, int level, int window_bits);
     // members: gzip members one after the other are read on (as gunzip does).

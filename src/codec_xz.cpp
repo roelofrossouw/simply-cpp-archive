@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <stdexcept>
 
-namespace sc::compression {
+namespace sc::archive {
     namespace {
         std::string run(lzma_stream &stream, const std::string_view data, const char *doing) {
             std::string out;

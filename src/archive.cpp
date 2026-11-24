@@ -87,13 +87,13 @@ namespace sc::archive {
         // Files are read by the format itself (libzip seeks, rather than reading it all).
         if (format::zip_reader::recognizes(start)) return reader{std::make_unique<format::zip_reader>(file)};
         if (format::tar_reader::recognizes(start)) return reader{std::make_unique<format::tar_reader>(file)};
-        if (compression::detect(start)) return from_memory(all_bytes(file));
+        if (archive::detect(start)) return from_memory(all_bytes(file));
         throw std::runtime_error("archive: " + file.string() + " isn't an archive");
     }
 
     reader from_memory(std::string bytes) {
         if (auto format = recognized(bytes)) return reader{std::move(format)};
-        if (const auto codec = compression::detect(bytes)) {
+        if (const auto codec = archive::detect(bytes)) {
             auto inside = codec->decompress(bytes);
             if (auto format = recognized(inside)) return reader{std::move(format)};
             throw std::runtime_error("archive: " + codec->name() + " data without an archive inside");
@@ -101,7 +101,7 @@ namespace sc::archive {
         throw std::runtime_error("archive: not an archive");
     }
 
-    writer create(const std::filesystem::path &file, const kind as, std::shared_ptr<const compression::codec> around) {
+    writer create(const std::filesystem::path &file, const kind as, std::shared_ptr<const archive::codec> around) {
         switch (as) {
             case kind::zip:
                 if (around) throw std::invalid_argument("archive: ZIP compresses its entries; it takes no codec");

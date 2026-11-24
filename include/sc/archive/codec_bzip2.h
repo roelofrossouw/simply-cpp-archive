@@ -2,7 +2,7 @@
 
 #include <sc/archive/codec.h>
 
-namespace sc::compression {
+namespace sc::archive {
     // bzip2 (libbz2), as in .bz2 files. decompress() also reads several streams one after the
     // other, as `cat a.bz2 b.bz2` makes (and pbzip2 writes).
     class bzip2 : public codec {

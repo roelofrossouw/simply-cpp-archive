@@ -22,7 +22,7 @@
 //     out.add_file("photos/a.jpg", "/data/a.jpg", sc::archive::method::store);
 //     out.close();
 //
-//     auto tgz = sc::archive::create("backup.tar.gz", sc::archive::kind::tar, std::make_shared<sc::compression::gzip>());
+//     auto tgz = sc::archive::create("backup.tar.gz", sc::archive::kind::tar, std::make_shared<sc::archive::gzip>());
 namespace sc::archive {
     enum class kind { zip, tar };
 
@@ -80,5 +80,5 @@ namespace sc::archive {
 
     // around: a codec for the whole archive (gzip for a .tar.gz, bzip2, xz, zstd); tar only, ZIP compresses its
     // entries instead and throws std::invalid_argument.
-    writer create(const std::filesystem::path &file, kind as = kind::zip, std::shared_ptr<const compression::codec> around = {});
+    writer create(const std::filesystem::path &file, kind as = kind::zip, std::shared_ptr<const archive::codec> around = {});
 }

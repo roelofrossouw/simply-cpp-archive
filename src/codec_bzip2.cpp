@@ -4,7 +4,7 @@
 
 #include <stdexcept>
 
-namespace sc::compression {
+namespace sc::archive {
     bzip2::bzip2(const int level) : level_(level) {
         if (level < 1 || level > 9) throw std::invalid_argument("bzip2: the level is 1 to 9");
     }

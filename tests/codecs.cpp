@@ -13,7 +13,7 @@
 #include <vector>
 
 int main() {
-    using namespace sc::compression;
+    using namespace sc::archive;
     const deflate deflated;
     const gzip gzipped;
     using std::string;

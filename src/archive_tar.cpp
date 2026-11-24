@@ -244,7 +244,7 @@ namespace sc::archive::format {
         };
 
         std::filesystem::path file;
-        std::shared_ptr<const compression::codec> around;
+        std::shared_ptr<const archive::codec> around;
         std::vector<item> items;
         bool closed = false;
 
@@ -323,7 +323,7 @@ namespace sc::archive::format {
         }
     };
 
-    tar_writer::tar_writer(const std::filesystem::path &file, std::shared_ptr<const compression::codec> around)
+    tar_writer::tar_writer(const std::filesystem::path &file, std::shared_ptr<const archive::codec> around)
         : implementation_(std::make_unique<implementation>()) {
         implementation_->file = file;
         implementation_->around = std::move(around);

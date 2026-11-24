@@ -34,7 +34,7 @@ namespace sc::archive::format {
     // around, when given, compresses the whole archive (gzip for a .tar.gz). Not thread-safe.
     class tar_writer : public writer {
     public:
-        explicit tar_writer(const std::filesystem::path &file, std::shared_ptr<const compression::codec> around = {});
+        explicit tar_writer(const std::filesystem::path &file, std::shared_ptr<const archive::codec> around = {});
         // Closes, if close() wasn't called; a failure then goes to std::cerr.
         ~tar_writer() override;
 

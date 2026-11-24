@@ -2,7 +2,7 @@
 
 #include <sc/archive/codec.h>
 
-namespace sc::compression {
+namespace sc::archive {
     // Raw deflate (RFC 1951, zlib), as inside ZIP entries and PDF streams.
     class deflate : public codec {
     public:

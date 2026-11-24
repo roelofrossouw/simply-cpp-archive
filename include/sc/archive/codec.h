@@ -7,9 +7,9 @@
 // The compression of one stream of bytes, whatever is in it: a codec compresses and decompresses.
 // Each one is its own class (codec_gzip.h, codec_deflate.h, codec_bzip2.h, codec_xz.h, codec_zstd.h).
 //
-//     const std::string packed = sc::compression::gzip{}.compress(text);
-//     if (const auto codec = sc::compression::detect(bytes)) text = codec->decompress(bytes);
-namespace sc::compression {
+//     const std::string packed = sc::archive::gzip{}.compress(text);
+//     if (const auto codec = sc::archive::detect(bytes)) text = codec->decompress(bytes);
+namespace sc::archive {
     class codec {
     public:
         virtual ~codec() = default;
