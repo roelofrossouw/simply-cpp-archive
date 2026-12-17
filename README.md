@@ -6,6 +6,9 @@ single streams. They are two separate things, so there are two class families:
 - **Formats** (`sc::archive::format`): the structure inside an archive. ZIP
   (libzip), and with it `.docx`, `.xlsx`, `.pptx`, `.jar`, `.epub`; tar (our
   own code: ustar and pax, reading GNU long names too).
+- **Compound files** (`sc::archive::compound_file`, read only): the container
+  of the older Office files (`.doc`, `.xls`, `.ppt`) and of Outlook's `.msg`,
+  its streams by path (`"WordDocument"`, `"__attach_version1.0_#00000000/..."`).
 - **Codecs** (`sc::archive::codec`): the compression of one stream of
   bytes. gzip and raw deflate (zlib), bzip2 (libbz2), xz (liblzma) and
   Zstandard (libzstd).
